@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Status — The Build Plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <div class="wordmark">The Build Plate<span class="dot">.</span></div>
+    <div class="nav-links">
+      <a href="index.html">Gallery</a>
+      <a href="order.html">Order</a>
+      <a href="status.html" class="active">Check Status</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap" style="max-width: 520px;">
+    <section class="hero" style="padding-top:0;">
+      <div class="eyebrow">// Track a print</div>
+      <h1>Check your order</h1>
+      <p class="lede">Enter the order ID you got at checkout, plus your last name.</p>
+    </section>
+
+    <form id="lookup-form">
+      <label for="order-id">Order ID</label>
+      <input type="text" id="order-id" placeholder="e.g. 8fJ2kLp0qRstUvWx" required>
+
+      <label for="last-name">Last name</label>
+      <input type="text" id="last-name" required>
+
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:14px;" id="lookup-btn">
+        Look up order
+      </button>
+    </form>
+
+    <div id="result" style="margin-top:32px;"></div>
+  </div>
+</main>
+
+<footer>The Build Plate — a free print queue for friends.</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/status.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — The Build Plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <div class="wordmark">The Build Plate<span class="dot">.</span> <span style="color:var(--text-faint); font-size:0.75rem;">/admin</span></div>
+    <div class="nav-links">
+      <a href="index.html">← Back to site</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Password gate -->
+<div id="gate" class="gate">
+  <h1>Admin access</h1>
+  <p>Enter the admin password to continue.</p>
+  <form id="gate-form">
+    <input type="password" id="gate-password" placeholder="Password" autofocus>
+    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Enter</button>
+  </form>
+</div>
+
+<!-- Admin dashboard -->
+<main id="dashboard" style="display:none;">
+  <div class="wrap">
+
+    <div style="display:flex; gap:10px; margin-bottom:32px; flex-wrap:wrap;">
+      <button class="btn tab-btn active" data-tab="orders">Orders</button>
+      <button class="btn tab-btn" data-tab="gallery">Gallery</button>
+      <button class="btn tab-btn" data-tab="stock">Stock</button>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <section id="tab-orders" class="tab-panel">
+      <h2>Orders</h2>
+      <div id="orders-list"><p>Loading orders…</p></div>
+    </section>
+
+    <!-- GALLERY TAB -->
+    <section id="tab-gallery" class="tab-panel" style="display:none;">
+      <h2>Gallery</h2>
+      <div class="layer-section">
+        <h3>Add a picture</h3>
+        <label for="gallery-file">Image</label>
+        <input type="file" id="gallery-file" accept="image/*">
+        <label for="gallery-caption">Caption (optional)</label>
+        <input type="text" id="gallery-caption" placeholder="Articulated dragon, PLA">
+        <button class="btn btn-primary" id="gallery-upload-btn">Upload to gallery</button>
+      </div>
+      <h3 style="margin-top:32px;">Current gallery</h3>
+      <div class="plate" id="admin-gallery-grid"></div>
+    </section>
+
+    <!-- STOCK TAB -->
+    <section id="tab-stock" class="tab-panel" style="display:none;">
+      <h2>Filament & color stock</h2>
+      <p>Toggle what's currently available. Buyers only see options you mark in stock.</p>
+      <div class="stock-manager">
+        <div>
+          <h3>Filament types</h3>
+          <div class="stock-list" id="filament-stock-list"></div>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <input type="text" id="new-filament-name" placeholder="e.g. PETG" style="margin-bottom:0;">
+            <button class="btn" id="add-filament-btn">Add</button>
+          </div>
+        </div>
+        <div>
+          <h3>Colors</h3>
+          <div class="stock-list" id="color-stock-list"></div>
+          <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+            <input type="text" id="new-color-name" placeholder="e.g. Galaxy Black" style="margin-bottom:0; flex:1;">
+            <input type="color" id="new-color-hex" value="#ff6a2b" style="width:44px; padding:2px; margin-bottom:0;">
+            <button class="btn" id="add-color-btn">Add</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Order detail modal -->
+<div class="modal-backdrop" id="order-modal-backdrop">
+  <div class="modal">
+    <button class="modal-close" id="modal-close-btn">&times;</button>
+    <div id="order-modal-content"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

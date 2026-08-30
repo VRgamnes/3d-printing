@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start an Order — The Build Plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <div class="wordmark">The Build Plate<span class="dot">.</span></div>
+    <div class="nav-links">
+      <a href="index.html">Gallery</a>
+      <a href="order.html" class="active">Order</a>
+      <a href="status.html">Check Status</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap" style="max-width: 640px;">
+    <section class="hero" style="padding-top:0;">
+      <div class="eyebrow">// New request</div>
+      <h1>Queue up a print</h1>
+      <p class="lede">Free, no strings attached. Fill this out and I'll pick it up on my end.</p>
+    </section>
+
+    <form id="order-form" novalidate>
+
+      <div class="layer-section">
+        <span class="layer-index">Layer 1 / What are you printing</span>
+        <h2>What do you want printed?</h2>
+        <p>Pick one — a ready file, a link to a model, or just describe the idea and I'll design it.</p>
+
+        <div class="segmented" role="radiogroup" aria-label="Submission type">
+          <input type="radio" name="submissionType" id="type-file" value="file" checked>
+          <label for="type-file"><span class="icon">📄</span> File (STL / Bambu)</label>
+
+          <input type="radio" name="submissionType" id="type-link" value="link">
+          <label for="type-link"><span class="icon">🔗</span> Link</label>
+
+          <input type="radio" name="submissionType" id="type-idea" value="idea">
+          <label for="type-idea"><span class="icon">💡</span> Idea</label>
+        </div>
+
+        <div id="field-file">
+          <label for="file-input">Upload your file</label>
+          <input type="file" id="file-input" accept=".stl,.3mf,.bbscene,.bambu,.gcode,.gcode.3mf">
+          <div class="field-hint">.stl, .3mf, .bambu, or .gcode — up to 50MB.</div>
+          <div class="field-error" id="file-error">Please choose a file.</div>
+        </div>
+
+        <div id="field-link" style="display:none;">
+          <label for="link-input">Link to the model</label>
+          <input type="text" id="link-input" placeholder="https://www.printables.com/model/...">
+          <div class="field-error" id="link-error">Please paste a link.</div>
+        </div>
+
+        <div id="field-idea" style="display:none;">
+          <label for="idea-input">Describe your idea</label>
+          <textarea id="idea-input" placeholder="A small wall hook shaped like a wave, about 4 inches wide..."></textarea>
+          <div class="field-error" id="idea-error">Tell me a bit about the idea.</div>
+        </div>
+      </div>
+
+      <div class="layer-section">
+        <span class="layer-index">Layer 2 / Material</span>
+        <h2>Filament & color</h2>
+        <p>Only shows what's currently in stock.</p>
+
+        <label>Filament type</label>
+        <div class="chip-grid" id="filament-chips">
+          <span class="field-hint">Loading stock…</span>
+        </div>
+        <div class="field-error" id="filament-error">Pick a filament type.</div>
+
+        <label>Color</label>
+        <div class="chip-grid" id="color-chips">
+          <span class="field-hint">Loading stock…</span>
+        </div>
+        <div class="field-error" id="color-error">Pick a color.</div>
+      </div>
+
+      <div class="layer-section">
+        <span class="layer-index">Layer 3 / Your info</span>
+        <h2>Who's this for?</h2>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div>
+            <label for="first-name">First name</label>
+            <input type="text" id="first-name" required>
+            <div class="field-error" id="first-name-error">Required.</div>
+          </div>
+          <div>
+            <label for="last-name">Last name</label>
+            <input type="text" id="last-name" required>
+            <div class="field-error" id="last-name-error">Required.</div>
+          </div>
+        </div>
+
+        <label for="email">Email <span style="text-transform:none; letter-spacing:0;">(optional — only if you want updates)</span></label>
+        <input type="email" id="email">
+
+        <label for="notes">Anything else I should know?</label>
+        <textarea id="notes" placeholder="Size, urgency, where it's going, whatever's useful."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submit-btn" style="width:100%; justify-content:center; padding:16px;">
+        Submit order
+      </button>
+    </form>
+
+    <div id="success-panel" style="display:none;">
+      <div class="layer-section">
+        <h2>Order queued 🎉</h2>
+        <p>Save this order ID — you'll need it to check your status.</p>
+        <div style="font-family:var(--font-display); font-size:1.4rem; color:var(--cyan); padding:16px; background:var(--bg-raised-2); border-radius:6px; text-align:center; margin-bottom:16px;" id="order-id-display"></div>
+        <a href="status.html" class="btn btn-primary" style="width:100%; justify-content:center;">Go check status →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>The Build Plate — a free print queue for friends.</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

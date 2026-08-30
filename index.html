@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Build Plate — 3D Print Requests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <div class="wordmark">The Build Plate<span class="dot">.</span></div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Gallery</a>
+      <a href="order.html">Order</a>
+      <a href="status.html">Check Status</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">// Free prints for friends</div>
+      <h1>Send me a file, a link, or just an idea — I'll print it.</h1>
+      <p class="lede">Browse what's already come off the printer below, then queue up your own request. Every order is free — filament and time on me.</p>
+      <div class="hero-actions">
+        <a href="order.html" class="btn btn-primary">Start an order →</a>
+        <a href="status.html" class="btn">Check an existing order</a>
+      </div>
+    </section>
+
+    <h3>On the plate</h3>
+    <div class="plate" id="gallery-grid">
+      <div class="plate-empty">Loading gallery…</div>
+    </div>
+  </div>
+</main>
+
+<footer>The Build Plate — a free print queue for friends.</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>
