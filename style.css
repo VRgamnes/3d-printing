@@ -444,6 +444,31 @@ textarea { min-height: 100px; resize: vertical; }
   background: rgba(255, 106, 43, 0.08);
 }
 
+.how-it-works {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 48px;
+}
+.how-step {
+  border: 1px solid var(--grid-line);
+  border-radius: var(--radius);
+  padding: 20px;
+  background: var(--bg-raised);
+}
+.how-num {
+  font-family: var(--font-display);
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.how-step p { margin: 0; font-size: 0.9rem; }
+
+@media (max-width: 720px) {
+  .how-it-works { grid-template-columns: 1fr; }
+}
+
 .gate {
   max-width: 360px;
   margin: 96px auto;
